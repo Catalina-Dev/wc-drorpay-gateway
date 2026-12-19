@@ -12,5 +12,15 @@ Pendiente:
 - Pruebas de Checkout Blocks.
 - Pruebas de concurrencia y reintentos.
 
+Casos mínimos para validar los cambios de seguridad:
+
+- Dos webhooks válidos simultáneos para el mismo pedido.
+- Webhook `orden.pagada` sin `monto`, `acreditado`, moneda o `ref`.
+- `monto` distinto de `acreditado`.
+- `ref` distinta a la referencia guardada.
+- Timeout después de que DrorPay haya aceptado una orden.
+- Reintento válido con timestamp antiguo.
+- Reembolso completo y reembolso parcial.
+
 No se realizaron pagos reales.
 

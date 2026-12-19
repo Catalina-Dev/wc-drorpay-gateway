@@ -11,10 +11,15 @@
 - La redirección nunca confirma el pago.
 - URL de pago restringida a HTTPS.
 - Compatibilidad HPOS declarada.
+- Rechazo de webhooks financieros sin `monto`, `acreditado`, moneda o referencia.
+- Comparación de `monto` y `acreditado` entre sí y contra el pedido.
+- Bloqueo persistente por pedido mediante inserción atómica.
+- Bloqueo de reintentos después de un timeout ambiguo de creación.
+- Uso de una sola fórmula HMAC: `timestamp + cuerpo`.
 
 ## Pendiente
 
-- Confirmar el formato único de HMAC.
+- Verificar con DrorPay que `timestamp + cuerpo` es la fórmula canónica.
 - Implementar conciliación cuando DrorPay documente consulta de transacciones.
 - Implementar y probar Checkout Blocks real.
 - Añadir PHPUnit e integración WordPress/WooCommerce.

@@ -16,7 +16,8 @@ final class WC_DrorPay_Logger {
 		foreach ( $value as $key => $item ) {
 			$hidden = false;
 			foreach ( $sensitive as $word ) if ( false !== strpos( strtolower( (string) $key ), $word ) ) $hidden = true;
-			$result[ $key ] = $hidden ? '[redacted]' : ( is_array( $item ) ? self::redact( $item ) : $item );
+			$personal = in_array( $key_string, array( 'nombre', 'telefono', 'comprador', 'pagador', 'banco', 'email', 'correo' ), true );
+			$result[ $key ] = ( $hidden || $personal ) ? '[redacted]' : ( is_array( $item ) ? self::redact( $item ) : $item );
 		}
 		return $result;
 	}

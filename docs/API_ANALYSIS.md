@@ -16,7 +16,7 @@
 
 ## Pendiente
 
-- Separador exacto de la cadena HMAC.
+- Confirmar con DrorPay que el formato canónico es `timestamp + cuerpo` sin separador.
 - Endpoint oficial para consultar el estado de una transacción.
 - Endpoint de reembolsos.
 - Límites, importes mínimos/máximos y estados adicionales.
