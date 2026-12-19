@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Identidad del producto actualizada a Catalina Dev.
+- Requisitos declarados: PHP 8.1+ y WooCommerce 8.0+.
+- Bootstrap de producción consolidado.
+
 ## 2.0.0
 
 - Separación del cliente API, gateway, logger y webhook handler.

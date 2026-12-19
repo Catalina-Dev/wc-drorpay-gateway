@@ -12,7 +12,7 @@ final class WC_Gateway_DrorPay extends WC_Payment_Gateway {
 		$this->id = 'drorpay';
 		$this->has_fields = false;
 		$this->method_title = 'DrorPay';
-		$this->method_description = 'Pago mediante DrorPay con confirmación por webhook.';
+		$this->method_description = $this->get_admin_guide_html();
 		$this->supports = array( 'products' );
 		$this->init_form_fields();
 		$this->init_settings();
@@ -25,6 +25,36 @@ final class WC_Gateway_DrorPay extends WC_Payment_Gateway {
 		$this->debug_log = 'yes' === $this->get_option( 'debug_log', 'no' );
 		$this->icon = esc_url( $this->get_option( 'logo_url', 'https://market.dror1.com/logo.png' ) );
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+	}
+
+	private function get_admin_guide_html() {
+		$webhook_url = esc_url( home_url( '/wp-json/drorpay/v1/webhook' ) );
+		$return_url  = esc_url( home_url( '/wp-json/drorpay/v1/return' ) );
+
+		return '<style>
+		.wc-drorpay-guide{--dp-blue:#1769ff;--dp-ink:#172033;--dp-muted:#657089;--dp-border:rgba(38,61,104,.14);--dp-shadow:0 18px 50px rgba(34,55,100,.12);max-width:980px;margin:18px 0 24px;color:var(--dp-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+		.wc-drorpay-guide *{box-sizing:border-box}.wc-drorpay-guide .dp-hero{position:relative;overflow:hidden;padding:28px;border:1px solid rgba(255,255,255,.7);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(237,244,255,.76));box-shadow:var(--dp-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+		.wc-drorpay-guide .dp-hero:after{content:"";position:absolute;width:180px;height:180px;right:-50px;top:-70px;border-radius:50%;background:linear-gradient(135deg,#8db8ff,#d8e7ff);opacity:.7;filter:blur(2px)}
+		.wc-drorpay-guide .dp-kicker{position:relative;z-index:1;margin:0 0 8px;color:var(--dp-blue);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.wc-drorpay-guide h2{position:relative;z-index:1;margin:0 0 8px;font-size:25px;line-height:1.15}.wc-drorpay-guide .dp-lead{position:relative;z-index:1;max-width:720px;margin:0;color:var(--dp-muted);font-size:14px;line-height:1.6}
+		.wc-drorpay-guide .dp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.wc-drorpay-guide .dp-card{padding:20px;border:1px solid var(--dp-border);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 8px 25px rgba(34,55,100,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.wc-drorpay-guide .dp-card h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:15px}.wc-drorpay-guide .dp-card p,.wc-drorpay-guide .dp-card li{color:var(--dp-muted);font-size:13px;line-height:1.55}.wc-drorpay-guide .dp-card ol,.wc-drorpay-guide .dp-card ul{margin:8px 0 0 19px;padding:0}.wc-drorpay-guide .dp-number{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8f0ff;color:var(--dp-blue);font-size:12px;font-weight:800}.wc-drorpay-guide code{display:block;overflow:auto;margin:8px 0;padding:10px 12px;border:1px solid rgba(38,61,104,.12);border-radius:10px;background:#f5f8fc;color:#263858;font-size:11px;line-height:1.5}.wc-drorpay-guide .dp-url{word-break:break-all}.wc-drorpay-guide .dp-callout{margin-top:14px;padding:15px 18px;border-radius:15px;background:linear-gradient(135deg,#edf5ff,#f8fbff);border:1px solid #cfe0ff;color:#31517e;font-size:13px;line-height:1.55}.wc-drorpay-guide .dp-callout strong{color:#174d9f}.wc-drorpay-guide .dp-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}.wc-drorpay-guide .dp-checklist li{margin:0;padding:9px 11px;border-radius:10px;background:#f7fafc}.wc-drorpay-guide .dp-checklist li:before{content:"✓";margin-right:7px;color:#159447;font-weight:800}@media(max-width:760px){.wc-drorpay-guide .dp-grid,.wc-drorpay-guide .dp-checklist{grid-template-columns:1fr}}
+		</style>
+		<div class="wc-drorpay-guide">
+			<section class="dp-hero">
+				<p class="dp-kicker">Configuración inicial · Catalina Dev</p>
+				<h2>Conecta DrorPay con tu tienda</h2>
+				<p class="dp-lead">Sigue esta guía paso a paso. Primero realiza una prueba sin dinero real y, cuando el webhook confirme correctamente el pedido, cambia a producción.</p>
+			</section>
+			<div class="dp-grid">
+				<section class="dp-card"><h3><span class="dp-number">1</span>Antes de empezar</h3><ol><li>Comprueba que tu sitio utiliza HTTPS.</li><li>Ten a mano tu clave de pruebas de DrorPay.</li><li>Usa la misma moneda configurada en DrorPay y en WooCommerce: USD.</li><li>No pegues claves en el frontend, JavaScript ni URLs públicas.</li></ol></section>
+				<section class="dp-card"><h3><span class="dp-number">2</span>Configura las credenciales</h3><ol><li>Activa <strong>Modo de pruebas</strong>.</li><li>Pega la clave <code style="display:inline;padding:2px 5px;margin:0">dror_test_...</code> en <strong>Clave de pruebas</strong>.</li><li>Pega el secreto <code style="display:inline;padding:2px 5px;margin:0">whsec_...</code> en <strong>Secreto del webhook</strong>.</li><li>Guarda los cambios antes de probar el checkout.</li></ol></section>
+				<section class="dp-card"><h3><span class="dp-number">3</span>Configura el webhook en DrorPay</h3><p>En tu comercio de DrorPay, abre la sección de integración y registra esta dirección:</p><code class="dp-url">' . $webhook_url . '</code><p>DrorPay enviará tres cabeceras: <strong>X-Dror-Event</strong>, <strong>X-Dror-Timestamp</strong> y <strong>X-Dror-Signature</strong>. El plugin valida la firma antes de actualizar el pedido.</p></section>
+				<section class="dp-card"><h3><span class="dp-number">4</span>Haz la primera prueba</h3><ol><li>Crea un pedido de prueba de al menos el mínimo permitido por DrorPay.</li><li>Selecciona DrorPay en el checkout.</li><li>Completa el pago desde el enlace recibido.</li><li>Revisa que el pedido pase de <strong>Pendiente</strong> a <strong>Procesando</strong>.</li><li>Comprueba el registro en <strong>WooCommerce → Estado → Registros</strong>, fuente <code style="display:inline;padding:2px 5px;margin:0">wc-drorpay</code>.</li></ol></section>
+				<section class="dp-card"><h3><span class="dp-number">5</span>Cómo funciona el retorno</h3><p>Después del pago, DrorPay devuelve al cliente a:</p><code class="dp-url">' . $return_url . '?order_id=ID&amp;key=CLAVE_DEL_PEDIDO</code><p>Esta redirección solo muestra el pedido. La confirmación real siempre depende del webhook firmado.</p></section>
+				<section class="dp-card"><h3><span class="dp-number">6</span>Pasar a producción</h3><ol><li>Confirma que la prueba llegó correctamente.</li><li>Desactiva <strong>Modo de pruebas</strong>.</li><li>Pega la clave <code style="display:inline;padding:2px 5px;margin:0">dror_live_...</code>.</li><li>Verifica que el secreto del webhook sea el correcto.</li><li>Realiza una compra real pequeña y confirma el aviso.</li></ol></section>
+			</div>
+			<div class="dp-callout"><strong>Importante:</strong> nunca marques manualmente un pedido como pagado por la redirección del navegador. Solo <strong>orden.pagada</strong>, con firma, importe, moneda y referencia válidos, confirma el pago.</div>
+			<section class="dp-card" style="margin-top:14px"><h3>Lista de verificación</h3><ul class="dp-checklist"><li>HTTPS activo</li><li>Clave correcta</li><li>Secreto webhook guardado</li><li>Webhook configurado en DrorPay</li><li>Prueba completada</li><li>Logs revisados</li></ul></section>
+		</div>';
 	}
 
 	public function init_form_fields() {
