@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- Paquete de instalación corregido con la carpeta `includes/` incluida.
+
 ## 2.1.0
 
 - Identidad del producto actualizada a Catalina Dev.

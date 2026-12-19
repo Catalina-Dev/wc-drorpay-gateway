@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WooCommerce DrorPay Gateway
  * Description: Pasarela de pagos DrorPay para WooCommerce con guía de configuración integrada, logo en checkout, modo pruebas/producción, HMAC-SHA256, estados y retorno.
- * Version: 2.1.0
+ * Version: 2.1.1
  * Author: Catalina Dev
  * Requires at least: 6.4
  * Requires PHP: 8.1
